@@ -1,0 +1,352 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #070912;
+    color: #faf8f5;
+    overflow-x: hidden;
+    max-width: 100vw;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 16px minimum stops iOS Safari from zooming when a field is focused */
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070912;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(245, 208, 118, 0.28);
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  .hero-dvh {
+    min-height: calc(100dvh - 4.5rem);
+  }
+
+  .touch-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  .hero-title-fluid {
+    font-size: clamp(2.35rem, 8.8vw, 5.5rem);
+    line-height: 1.08;
+  }
+
+  .section-title-fluid {
+    font-size: clamp(1.85rem, 5.8vw, 3.1rem);
+    line-height: 1.15;
+  }
+
+  .text-liquid-gold {
+    background: linear-gradient(110deg, #c89b3c 0%, #fff6c3 28%, #f5d076 52%, #e8a598 76%, #d4a238 100%);
+    background-size: 220% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: liquidGoldFlow 6.5s linear infinite;
+  }
+
+  .couture-glass {
+    background: linear-gradient(155deg, rgba(16, 22, 43, 0.82) 0%, rgba(7, 9, 18, 0.94) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(245, 208, 118, 0.24);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-gold-luxury {
+    background: linear-gradient(135deg, #f5d061 0%, #e5b94c 52%, #c89b3c 100%);
+    color: #05070d;
+    box-shadow: 0 10px 30px rgba(245, 208, 97, 0.3);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .btn-gold-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 42px rgba(245, 208, 97, 0.58);
+  }
+
+  /* Velvet box */
+  .jewelry-stage {
+    perspective: 1400px;
+    width: min(94vw, 680px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .jewelry-box-lid {
+    transform-origin: top center;
+    transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    transform-style: preserve-3d;
+  }
+  .jewelry-box-open .jewelry-box-lid {
+    transform: rotateX(118deg) translateY(-16px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .velvet-suede {
+    background: radial-gradient(circle at 50% 35%, #192242 0%, #0b0f1d 65%, #060811 100%);
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85);
+  }
+  .gold-ribbon-v {
+    background: linear-gradient(90deg, #9b7424 0%, #fff3b0 35%, #f5d061 50%, #fff3b0 65%, #9b7424 100%);
+    box-shadow: 0 0 22px rgba(245, 208, 97, 0.45);
+  }
+  .gold-ribbon-h {
+    background: linear-gradient(180deg, #9b7424 0%, #fff3b0 35%, #f5d061 50%, #fff3b0 65%, #9b7424 100%);
+    box-shadow: 0 0 22px rgba(245, 208, 97, 0.45);
+  }
+  .wax-stamp {
+    background: radial-gradient(circle at 35% 30%, #c82342 0%, #9e1b32 55%, #630d1c 100%);
+    box-shadow: 0 10px 28px rgba(158, 27, 50, 0.65), inset 0 2px 5px rgba(255, 255, 255, 0.25),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .wax-stamp:hover {
+    transform: scale(1.06);
+    box-shadow: 0 14px 36px rgba(245, 208, 97, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.3);
+  }
+  .parchment-sheet {
+    background: linear-gradient(160deg, #fdfbf5 0%, #f6efe0 55%, #ede2cc 100%);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75);
+  }
+
+  /* Candles */
+  .candle-flame {
+    transform-origin: 50% 90%;
+    animation: candleFlicker 1.35s infinite alternate ease-in-out;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .candle-flame.d1 {
+    animation-delay: 0.25s;
+  }
+  .candle-flame.d2 {
+    animation-delay: 0.55s;
+  }
+  .candle-flame.d3 {
+    animation-delay: 0.85s;
+  }
+  .candle-flame.d4 {
+    animation-delay: 1.15s;
+  }
+  .candle-flame.extinguished {
+    opacity: 0;
+    transform: scale(0.1) translateY(-10px);
+    animation: none;
+  }
+  .smoke-wisp {
+    opacity: 0;
+    pointer-events: none;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .smoke-wisp.active {
+    animation: wispRise 2.6s ease-out forwards;
+  }
+  .levitate {
+    animation: levitateAnim 6.5s ease-in-out infinite;
+  }
+
+  /* Gift intro */
+  .gift-intro {
+    transition: opacity 0.9s ease, visibility 0.9s ease;
+    background: radial-gradient(circle at 50% 40%, #241a3d 0%, #0b0f1d 55%, #05070d 100%);
+  }
+  .gift-intro.is-open {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .gift-heart {
+    animation: heartBeat 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 28px rgba(244, 194, 194, 0.55));
+  }
+
+  /* Rising hearts */
+  .float-heart {
+    position: fixed;
+    bottom: -40px;
+    z-index: 55;
+    pointer-events: none;
+    animation: heartRise linear forwards;
+  }
+
+  /* Flip cards */
+  .flip-card {
+    perspective: 1000px;
+    height: 170px;
+  }
+  .flip-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .flip-card[aria-pressed='true'] .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(245, 208, 118, 0.32);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    text-align: center;
+  }
+  .flip-front {
+    background: linear-gradient(155deg, #1a2147, #0a0e1c);
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(155deg, #fdfbf5, #f1e4cd);
+    color: #3b0a18;
+    overflow-y: auto;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(34px);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Bottom dock */
+  .dock {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .dock button {
+    min-width: 56px;
+    min-height: 48px;
+  }
+  .dock button[aria-current='true'] {
+    background: rgba(245, 208, 97, 0.16);
+    color: #f5d061;
+  }
+
+  .sheet-in {
+    animation: sheetIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes liquidGoldFlow {
+  to {
+    background-position: 220% center;
+  }
+}
+@keyframes candleFlicker {
+  0% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.94;
+  }
+  40% {
+    transform: scale(1.06, 0.94) rotate(1.8deg);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(0.95, 1.05) rotate(-1.2deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.04) rotate(2deg);
+    opacity: 1;
+  }
+}
+@keyframes wispRise {
+  0% {
+    opacity: 0.85;
+    transform: translateY(0) scale(0.65);
+  }
+  45% {
+    opacity: 0.45;
+    transform: translateY(-22px) translateX(7px) scale(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-52px) translateX(-8px) scale(2.1);
+  }
+}
+@keyframes levitateAnim {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes heartBeat {
+  0%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.12);
+  }
+  28% {
+    transform: scale(1.03);
+  }
+}
+@keyframes heartRise {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(var(--drift), -108vh) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .float-heart {
+    display: none;
+  }
+}
